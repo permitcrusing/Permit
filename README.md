@@ -1,25 +1,28 @@
+<p align="center">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/brand/mobile-dark.png">
   <source media="(max-width: 600px)" srcset=".github/brand/mobile.png">
   <source media="(prefers-color-scheme: dark)" srcset=".github/brand/banner-dark.png">
   <img width="100%" src=".github/brand/banner.png" alt="Permit! 0.3 — ChatGPT, Gemini и Qwen в одном окне. Локальный клиент с входом через браузер без ручного ввода API-ключей.">
 </picture>
-
-<p align="center">
-  <a href="https://github.com/permitcrusing/Permit/archive/refs/heads/feature/permit-account-login.zip"><img src=".github/brand/download.png" alt="Скачать исходники в ZIP" width="122"></a>
-  <a href="https://github.com/permitcrusing/Permit/tree/feature/permit-account-login"><img src=".github/brand/code.png" alt="Исходный код" width="73"></a>
-  <a href="docs/guide.md"><img src=".github/brand/guide.png" alt="Руководство по настройке" width="125"></a>
 </p>
 
-**Permit!** показывает ответы в одной ленте. У каждого сервиса свой контекст. Например, при переходе из ChatGPT в Gemini новый сервис не получит предыдущую переписку и вложения.
+<p align="center">
+  <a href="https://github.com/permitcrusing/Permit/archive/refs/heads/feature/permit-account-login.zip"><img src=".github/brand/download.png" alt="Скачать исходники в ZIP" width="95"></a>
+  <a href="https://github.com/permitcrusing/Permit/tree/feature/permit-account-login"><img src=".github/brand/code.png" alt="Исходный код" width="65"></a>
+  <a href="docs/guide.md"><img src=".github/brand/guide.png" alt="Инструкция по настройке" width="108"></a>
+</p>
+
+**Permit!** показывает ответы в одной ленте, а контекст хранит отдельно для каждого сервиса. При переключении с ChatGPT на Gemini переписка и файлы из ChatGPT не передаются в Gemini.
 
 ## Быстрый старт
 
-Для чата нужен [Node.js 22 или новее](https://nodejs.org/). Исходники версии 0.3 находятся в ветке [`feature/permit-account-login`](https://github.com/permitcrusing/Permit/tree/feature/permit-account-login).
+Для чата нужен [Node.js 22 или новее](https://nodejs.org/). Код версии 0.3 лежит в [отдельной ветке](https://github.com/permitcrusing/Permit/tree/feature/permit-account-login).
 
 ```sh
-git clone --branch feature/permit-account-login https://github.com/permitcrusing/Permit.git
+git clone https://github.com/permitcrusing/Permit.git
 cd Permit
+git switch feature/permit-account-login
 npm start
 ```
 
@@ -55,7 +58,7 @@ npm start
 
 - **Запросы.** Клиент работает на вашем компьютере. Текст сообщения получает выбранный облачный сервис. Permit! хранит в памяти до 12 последних сообщений для каждого сервиса.
 - **Вложения.** Перед отправкой файла Permit! запрашивает подтверждение. Запрос с вложением не добавляется в контекст и не перенаправляется другим сервисам.
-- **Автопереход.** По умолчанию выключен. Если включить эту опцию, при ошибке 429 до начала ответа Permit! отправит следующему сервису только текст последнего запроса.
+- **Автопереход.** По умолчанию выключен. Если его включить и сервис исчерпает лимит до начала ответа (ошибка 429), Permit! отправит следующему сервису только текст последнего запроса.
 
 <details>
 <summary><strong>Как включить работу с файлами проекта</strong></summary>
