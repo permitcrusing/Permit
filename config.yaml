@@ -1,0 +1,262 @@
+# Целевые настройки сервиса. Демонстрационный CLI работает без этого файла.
+auth:
+  provider: "github"
+  client_id_env: "GITHUB_CLIENT_ID"
+  client_secret_env: "GITHUB_CLIENT_SECRET"
+  callback: "https://relay.example.org/auth/github/callback"
+  scopes: ["read:user","user:email"]
+  pkce: "S256"
+  state_ttl_seconds: 300
+  jwt:
+    issuer: "relay"
+    audience: "relay-api"
+    algorithm: "EdDSA"
+    signing_key_ref: "vault://relay/signing/current"
+    access_ttl_seconds: 1200
+    refresh_ttl_seconds: 2592000
+    rotate: true
+  cookie:
+    secure: true
+    http_only: true
+    same_site: "Lax"
+    path: "/"
+providers:
+  claude:
+    mode: "oauth_subscription"
+    enabled: false
+    policy: "external_unmodified_client_only"
+    import_session: false
+  codex:
+    mode: "oauth_subscription"
+    enabled: false
+    transport: "responses_api"
+    integration: "authorized_chatgpt_plan"
+    usage_source: "account/rateLimits/read"
+    stream: true
+    store: false
+  deepseek:
+    mode: "api_key"
+    enabled: true
+    transport: "chat_completions"
+    model: "deepseek-flash"
+    base_url: "https://api.deepseek.com"
+    group_by: "account_model"
+    max_concurrency: 2
+  groq:
+    mode: "api_key"
+    enabled: true
+    transport: "chat_completions"
+    model: "openai/gpt-oss-20b"
+    base_url: "https://api.groq.com/openai/v1"
+    group_by: "organization_model"
+  gemini:
+    mode: "api_key"
+    enabled: false
+    transport: "chat_completions"
+    model: "${GEMINI_MODEL}"
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+    profile: "free"
+    group_by: "project_model"
+    local_guard:
+      rpm: 5
+      rpd: 25
+      reset_zone: "America/Los_Angeles"
+  qwen:
+    mode: "api_key"
+    enabled: false
+    transport: "chat_completions"
+    model: "${QWEN_MODEL}"
+    base_url: "https://dashscope-us.aliyuncs.com/compatible-mode/v1"
+    region: "us"
+    quota_path: "/api/v1/models/limits"
+    queue_wait_seconds: 5
+  zai:
+    mode: "api_key"
+    enabled: false
+    transport: "chat_completions"
+    model: "${ZAI_MODEL}"
+    base_url: "https://api.z.ai/api/paas/v4"
+  anthropic:
+    mode: "api_key"
+    enabled: false
+    transport: "anthropic_messages"
+    model: "${ANTHROPIC_MODEL}"
+    base_url: "https://api.anthropic.com/v1"
+  together:
+    mode: "api_key"
+    enabled: false
+    transport: "chat_completions"
+    model: "${TOGETHER_MODEL}"
+    base_url: "https://api.together.xyz/v1"
+  xai:
+    mode: "api_key"
+    enabled: false
+    transport: "chat_completions"
+    model: "${XAI_MODEL}"
+    base_url: "https://api.x.ai/v1"
+  perplexity:
+    mode: "api_key"
+    enabled: false
+    transport: "chat_completions"
+    model: "${PERPLEXITY_MODEL}"
+    base_url: "https://api.perplexity.ai"
+fallback_providers:
+  order: ["deepseek","groq","gemini","qwen","zai","codex"]
+  auto_fallback: false
+  min_switch_reset_seconds: 3
+  selection: "least_used"
+  require_same_capabilities: true
+  tools_only: true
+allowance:
+  store: "redis"
+  key_prefix: "relay:v1"
+  retention_seconds: 3456000
+  windows: ["minute","five_hour","daily","weekly","monthly"]
+  metrics: ["requests","tokens","allowance"]
+  local_defaults:
+    rpm: 5
+    rpd: 100
+  notify_at_percent: [80,95,100]
+  unknown_after_dispatch: "retain_until_reset"
+  on_redis_failure: "deny"
+  max_attempts: 3
+  retry:
+    base_ms: 250
+    cap_ms: 30000
+    jitter: "full"
+  breaker:
+    window: 20
+    failure_ratio: 0.5
+    cooldown_seconds: 60
+    half_open_requests: 1
+agent:
+  max_steps: 12
+  max_calls: 16
+  timeout_seconds: 60
+  context_soft_ratio: 0.8
+  memory:
+    root: "/data/users"
+    index: "fts5"
+    summary: true
+    profile_opt_in: true
+  skills:
+    trigger_calls: 5
+    progressive: true
+    create_draft: true
+  cache:
+    exact_ttl_seconds: 3600
+    scope: "user"
+    semantic: false
+    similarity: 0.94
+    side_effects: false
+    single_flight: true
+tools:
+  terminal:
+    sandbox: "docker"
+    profiles: ["test","fmt","lint","build","smoke"]
+  execute_code:
+    sandbox: "docker"
+    language: "python"
+    rpc_allow: ["read_file","search_files"]
+    max_rpc: 32
+    stdout_bytes: 16384
+  file:
+    max_bytes: 65536
+    allow_symlinks: false
+  browser:
+    enabled: false
+  timeout_seconds: 120
+toolsets:
+  terminal: ["terminal","process"]
+  file: ["read_file","write_file","patch","search_files"]
+  browser: ["browser_exec","browser_cdp","browser_dialog"]
+  code_execution: ["execute_code"]
+  dev: ["git","gh","run_tests","lint","install_deps","run_app","gitleaks","ask_user"]
+  multi_agent: ["delegate_task","team_status","handoff"]
+security:
+  kms_ref_env: "MASTER_ENCRYPTION_KEY"
+  kms_key_version: 1
+  cipher: "AES-256-GCM"
+  authz: "deny_by_default"
+  outside_workspace: "deny"
+  dangerous: "require_confirmation"
+  redact_secrets: true
+  sandbox:
+    network: "none"
+    read_only_root: true
+    unprivileged: true
+    no_new_privileges: true
+    drop_caps: ["ALL"]
+    cpu: 2
+    memory_mib: 2048
+    pids_limit: 128
+    pool: 3
+mcp_servers:
+  github:
+    enabled: false
+    transport: "stdio"
+    tools: ["issue_read","pull_request_read"]
+observability:
+  log: "json"
+  prometheus:
+    path: "/metrics"
+    bind: "127.0.0.1:9091"
+  otel:
+    endpoint_env: "OTEL_EXPORTER_OTLP_ENDPOINT"
+    service_name: "relay"
+  alerts: ["CircuitBreakerOpen","AllowanceHigh","CIFailed","HighLatency"]
+  channels:
+    in_app: true
+    email: false
+    telegram: false
+    discord: false
+dev:
+  enabled: true
+  self_hosting: true
+  sandbox: "docker"
+  workspace: "/workspace/agent"
+  auto_mode: false
+  proactive:
+    offer_on_start: true
+    notify_new_issues: true
+    notify_stale_prs: true
+    notify_failed_ci: true
+    notify_release_ready: true
+    stale_hours: 72
+  github:
+    repo: "owner/agent"
+    auth: "github_app"
+    installation_id_env: "DEV_INSTALLATION_ID"
+    token_env: "DEV_GITHUB_TOKEN"
+    branch_protection:
+      main: "pr_only"
+      force_push: false
+    limits:
+      max_prs_per_day: 5
+      max_commits_per_hour: 20
+  test_command: ["cargo","test","--locked","--offline"]
+  lint_commands: [["cargo","clippy","--locked","--offline","--all-targets","--","-D","warnings"],["cargo","fmt","--check"]]
+  install_command: ["cargo","build","--locked","--offline"]
+  commit:
+    conventional: true
+    atomic: true
+  pr:
+    draft_if_incomplete: true
+    self_review: true
+    secret_scan: true
+    require_approval: true
+  max_repair_rounds: 3
+multi_agent:
+  enabled: true
+  engine: "rig-multiagent"
+  pattern: "graph"
+  worktree_root: "/workspace/trees"
+  max_parallel: 3
+  team_state: "postgres"
+  merge: "sequential"
+  swarm: false
+  roles:
+    architect: "groq"
+    implementer: "deepseek"
+    tester: "qwen"
+    reviewer: "groq"

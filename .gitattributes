@@ -1,0 +1,5 @@
+*.cmd text eol=crlf
+START_HERE.txt text eol=crlf
+*.mjs text eol=lf
+accounts/public/* text eol=lf
+Permit_Architecture.md whitespace=cr-at-eol

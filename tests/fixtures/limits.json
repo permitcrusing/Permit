@@ -1,0 +1,309 @@
+[
+  [
+    "anthropic",
+    200,
+    {
+      "anthropic-ratelimit-unified-5h-utilization": ".41",
+      "anthropic-ratelimit-unified-5h-reset": "1900000070",
+      "anthropic-ratelimit-unified-7d-utilization": "0.94",
+      "anthropic-ratelimit-unified-status": "allowed_warning"
+    },
+    {},
+    "ok",
+    null,
+    [
+      41,
+      94
+    ]
+  ],
+  [
+    "codex",
+    429,
+    {
+      "x-codex-primary-used-percent": "100",
+      "x-codex-primary-window-minutes": "300",
+      "x-codex-primary-reset-at": "1900005000",
+      "x-codex-secondary-used-percent": "23",
+      "x-codex-secondary-window-minutes": "10080",
+      "x-codex-active-limit": "primary"
+    },
+    {
+      "error": {
+        "resets_at": 1900005000
+      }
+    },
+    "limited",
+    1900005000,
+    [
+      100,
+      23
+    ]
+  ],
+  [
+    "codex",
+    200,
+    {},
+    {
+      "result": {
+        "rateLimitsByLimitId": {
+          "codex": {
+            "primary": {
+              "usedPercent": 45,
+              "windowDurationMins": 15,
+              "resetsAt": 1900000800
+            }
+          }
+        }
+      }
+    },
+    "ok",
+    null,
+    [
+      45
+    ]
+  ],
+  [
+    "deepseek",
+    429,
+    {
+      "X-RateLimit-Limit-Requests": "10",
+      "X-RateLimit-Remaining-Requests": "0",
+      "X-RateLimit-Reset-Requests": "90",
+      "Retry-After": "17"
+    },
+    {},
+    "limited",
+    1900000017,
+    [
+      100
+    ]
+  ],
+  [
+    "groq",
+    200,
+    {
+      "x-ratelimit-limit-requests": "125",
+      "x-ratelimit-remaining-requests": "100",
+      "x-ratelimit-limit-tokens": "20000",
+      "x-ratelimit-remaining-tokens": "18000",
+      "x-ratelimit-reset-requests": "2m59.56s",
+      "x-ratelimit-reset-tokens": "7.66s"
+    },
+    {},
+    "ok",
+    null,
+    [
+      20,
+      10
+    ]
+  ],
+  [
+    "openrouter",
+    429,
+    {
+      "x-ratelimit-limit-tokens": "10",
+      "x-ratelimit-remaining-tokens": "0",
+      "x-ratelimit-reset-tokens": "14"
+    },
+    {
+      "error": {
+        "metadata": {
+          "limit_source": "upstream"
+        }
+      }
+    },
+    "limited",
+    1900000014,
+    [
+      100
+    ]
+  ],
+  [
+    "zai",
+    429,
+    {
+      "X-RateLimit-Remaining": "0"
+    },
+    {
+      "error": {
+        "code": 1302,
+        "reset": 1900000444
+      }
+    },
+    "limited",
+    1900000444,
+    []
+  ],
+  [
+    "zai",
+    429,
+    {
+      "X-RateLimit-Remaining": "0"
+    },
+    {
+      "error": {
+        "code": 1305,
+        "reset": 1900000444
+      }
+    },
+    "overload",
+    1900000444,
+    []
+  ],
+  [
+    "zai",
+    429,
+    {
+      "X-RateLimit-Remaining": "0"
+    },
+    {
+      "error": {
+        "code": 1308,
+        "reset": 1900000444
+      }
+    },
+    "window",
+    1900000444,
+    []
+  ],
+  [
+    "zai",
+    429,
+    {
+      "X-RateLimit-Remaining": "0"
+    },
+    {
+      "error": {
+        "code": 1310,
+        "reset": 1900000444
+      }
+    },
+    "window",
+    1900000444,
+    []
+  ],
+  [
+    "zai",
+    429,
+    {
+      "X-RateLimit-Remaining": "0"
+    },
+    {
+      "error": {
+        "code": 1113,
+        "reset": 1900000444
+      }
+    },
+    "disabled",
+    null,
+    []
+  ],
+  [
+    "qwen",
+    429,
+    {
+      "X-DashScope-Wait-Timeout": "90"
+    },
+    {},
+    "limited",
+    null,
+    []
+  ],
+  [
+    "gemini",
+    429,
+    {},
+    {
+      "error": {
+        "status": "RESOURCE_EXHAUSTED"
+      }
+    },
+    "limited",
+    null,
+    []
+  ],
+  [
+    "together",
+    200,
+    {
+      "X-Ratelimit-Limit-Requests": "10",
+      "X-Ratelimit-Remaining-Requests": "4"
+    },
+    {},
+    "ok",
+    null,
+    [
+      60
+    ]
+  ],
+  [
+    "xai",
+    200,
+    {
+      "X-Ratelimit-Limit-Requests": "10",
+      "X-Ratelimit-Remaining-Requests": "4"
+    },
+    {},
+    "ok",
+    null,
+    [
+      60
+    ]
+  ],
+  [
+    "perplexity",
+    200,
+    {
+      "X-Ratelimit-Limit-Requests": "10",
+      "X-Ratelimit-Remaining-Requests": "4"
+    },
+    {},
+    "ok",
+    null,
+    [
+      60
+    ]
+  ],
+  [
+    "deepseek",
+    402,
+    {
+      "Retry-After": "123"
+    },
+    {},
+    "disabled",
+    null,
+    []
+  ],
+  [
+    "groq",
+    429,
+    {
+      "Retry-After": "Sun, 17 Mar 2030 17:48:19 GMT"
+    },
+    {},
+    "limited",
+    1900000099,
+    []
+  ],
+  [
+    "anthropic",
+    200,
+    {},
+    {
+      "five_hour": {
+        "utilization": 64,
+        "resets_at": "2030-03-17T17:46:50Z"
+      },
+      "seven_day_sonnet": {
+        "utilization": 9
+      }
+    },
+    "ok",
+    null,
+    [
+      64,
+      9
+    ]
+  ]
+]

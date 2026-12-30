@@ -1,0 +1,16 @@
+# Linux only. The authorization callback stays on the user's loopback interface.
+services:
+  permit:
+    build: {context: ".", target: api}
+    network_mode: host
+    volumes:
+      - permit_accounts:/data
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 512m
+    logging:
+      driver: "none"
+volumes:
+  permit_accounts: {}

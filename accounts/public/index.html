@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permit! · Диалог</title><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="brand" viewBox="0 0 32 32"><path d="M5 4h13a8.5 8.5 0 0 1 0 17h-5v7H5zm8 6v5h5a2.5 2.5 0 0 0 0-5zm9 13h5v5h-5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3h1zm8 0v6h5M9 13h6m-6 4h4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 5v6h-6m6 0a8 8 0 1 0-1 6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+</svg>
+<aside id="side">
+<div class="brand"><svg><use href="#brand"/></svg>Permit!<span class="ver">0.3</span><button class="ico mobile" id="hide" aria-label="Закрыть панель"><svg><use href="#close"/></svg></button></div>
+<button id="new" class="wide"><svg><use href="#plus"/></svg>Новый диалог</button>
+<div class="section"><h2>Аккаунты</h2><button id="refreshAll" class="ico" aria-label="Обновить модели" title="Обновить модели"><svg><use href="#refresh"/></svg></button></div>
+<div id="profiles"></div>
+<button id="add" class="wide add"><svg><use href="#plus"/></svg>Добавить аккаунт</button>
+<label class="row"><input type="checkbox" class="switch" id="auto">Автопереход</label>
+<p class="small">Если лимит исчерпан, отправить последний запрос другой модели. Файлы и история останутся на месте.</p>
+<div class="spacer"></div>
+<div class="statusline"><span class="dot"></span><span id="host">Подключение…</span></div>
+<p class="small bottom" id="storage"></p>
+
+</aside>
+<div id="shade"></div>
+<main><header><button class="ico mobile" id="show" aria-label="Открыть панель"><svg><use href="#menu"/></svg></button>
+<div class="crumb"><svg><use href="#folder"/></svg><strong>Permit!</strong><span>/</span>Диалог</div>
+<button class="subtle" id="topcheck"><svg><use href="#pulse"/></svg>Диагностика</button>
+</header>
+<section id="chat" aria-live="polite">
+<div id="welcome" class="wrap"><div class="mark"><svg><use href="#brand"/></svg></div>
+<h1>С чего начнём?</h1><p id="subtitle">Выбери сервис и войди в свой аккаунт. Пароль останется у провайдера.</p>
+<div class="actions"><button id="join">Подключить аккаунт <svg><use href="#arrow"/></svg></button>
+<button data-cmd="/check"><svg><use href="#pulse"/></svg>Проверить Permit!</button>
+<button data-cmd="/files"><svg><use href="#folder"/></svg>Файлы проекта</button>
+
+</div>
+</div>
+<div class="wrap" id="feed"></div>
+</section>
+<div class="wrap bottomBox">
+<div id="toast" role="status" hidden></div>
+<form id="send"><textarea rows="2" id="prompt" placeholder="Напиши сообщение или введи /check" aria-label="Сообщение" maxlength="32768"></textarea>
+<div class="tools">
+<select id="provider" aria-label="Активная модель"><option value="local">Локальные команды</option></select>
+<select id="attachment" hidden aria-label="Приложить файл проекта"><option value="">Без файла</option></select>
+<button id="submit" class="ico" aria-label="Отправить"><svg><use href="#arrow"/></svg></button>
+<button id="stop" type="button" class="ico" aria-label="Остановить" hidden><i></i></button>
+</div></form>
+<p class="caption" id="caption">Локальные команды работают без ключа и не обращаются к модели.</p>
+</div>
+</main>
+<dialog id="connect" aria-labelledby="connectTitle">
+<div class="dhead"><h3 id="connectTitle">Подключить аккаунт</h3><button class="ico" id="dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+<div id="choices">
+<p class="info">Вход откроется на сайте провайдера в новой вкладке. После подтверждения вернись в Permit!</p>
+<div id="buttons"></div>
+<details id="setup"><summary>Какие аккаунты подойдут?</summary>
+<p>ChatGPT запрашивает доступ к моделям твоего плана. Доступность зависит от аккаунта и рабочей области.</p>
+<p>Для Gemini нужен клиент Google OAuth типа Desktop и включённый Gemini API. Google запросит широкий доступ к Google Cloud. Используй отдельный проект с минимальными правами. <a target="_blank" rel="noopener noreferrer" href="https://console.cloud.google.com/auth/clients">Скачай JSON клиента</a>, назови его google-client.json и положи рядом с Permit.cmd. Открой это окно заново.</p>
+<p>Для Qwen нужен <a target="_blank" rel="noopener noreferrer" href="https://qwenlm.github.io/qwen-code-docs/en/users/overview/">Qwen Code</a> с поддержкой входа через подписку Plus или Pro.</p>
+<p>Вход в Claude.ai, DeepSeek, Groq и Z.AI для запросов из этой версии Permit! недоступен.</p>
+</details>
+</div>
+<div id="waiting" hidden><div class="progress"></div><p id="step" role="status"></p><a id="openagain" class="primary" target="_blank" rel="noopener noreferrer" hidden>Открыть страницу входа</a>
+<button id="cancel" class="danger">Отменить вход</button></div>
+<div class="error" id="linkerror" role="alert"></div>
+</dialog>
+<dialog id="manage"><div class="dhead"><h3 id="mtitle">Настройки</h3>
+<button class="ico" data-dismiss="manage" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+<div id="mnote" class="small"></div><label>Модель<select id="model"></select></label>
+<div id="quotas"></div><a id="usage" href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">Управление лимитами ChatGPT ↗</a>
+<div class="error" id="manageerror" role="alert"></div><button class="primary" id="update">Сохранить</button>
+<button id="remove" class="danger">Отключить аккаунт</button></dialog>
+<dialog id="notice"><h3>Подключён план ChatGPT</h3><p>Запросы к моделям ChatGPT в Permit! используют лимиты твоего плана. Отслеживать их можно в <a target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/settings/usage">настройках ChatGPT</a>.</p><button id="gotit" class="primary">Понятно</button></dialog>
+<dialog id="lockscreen"><div class="mark"><svg><use href="#lock"/></svg></div><h3>Вход в Permit!</h3><p class="info">Открой личную ссылку из окна программы. Если окно закрыто, запусти Permit.cmd ещё раз.</p></dialog>
+</body></html>

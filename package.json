@@ -1,0 +1,14 @@
+{
+  "name": "permit-local",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Permit! — локальный клиент для входа в аккаунты ИИ",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node accounts/start.mjs",
+    "test": "node --test accounts/test/accounts.test.mjs accounts/test/interface.test.mjs accounts/test/startup.test.mjs accounts/test/process.test.mjs",
+    "serve": "node accounts/start.mjs --no-open"
+  }
+}

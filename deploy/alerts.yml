@@ -1,0 +1,14 @@
+groups:
+  - name: relay
+    rules:
+      - alert: CircuitBreakerOpen
+        expr: circuit_breaker_state == 1
+        for: 5m
+      - alert: AllowanceHigh
+        expr: allowance_used > 90
+        for: 1m
+      - alert: CIFailed
+        expr: increase(dev_ci_failed_total[5m]) > 0
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, sum by (le,provider) (rate(llm_request_duration_seconds_bucket[5m]))) > 20
+        for: 10m
